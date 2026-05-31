@@ -20,6 +20,7 @@ import {
   shift,
   size,
 } from "@floating-ui/dom";
+import type { Padding } from "@floating-ui/dom";
 import type { ElementType, HTMLAttributes } from "react";
 import { useRef, useState } from "react";
 import type { DialogOptions } from "../dialog/dialog.tsx";
@@ -274,10 +275,14 @@ export const usePopover = createHook<TagName, PopoverOptions>(
     useSafeLayoutEffect(() => {
       if (!popoverElement?.isConnected) return;
 
-      popoverElement.style.setProperty(
-        "--popover-overflow-padding",
-        `${overflowPadding}px`,
-      );
+      if (typeof overflowPadding === "number") {
+        popoverElement.style.setProperty(
+          "--popover-overflow-padding",
+          `${overflowPadding}px`,
+        );
+      } else {
+        popoverElement.style.removeProperty("--popover-overflow-padding");
+      }
 
       const anchor = getAnchorElement(anchorElement, getAnchorRectProp);
 
@@ -617,15 +622,15 @@ export interface PopoverOptions<
    */
   arrowPadding?: number;
   /**
-   * The minimum padding between the popover and the viewport edge. This will be
-   * exposed to CSS as
+   * The minimum padding between the popover and the viewport edge. When this is
+   * a number, it will be exposed to CSS as
    * [`--popover-overflow-padding`](https://ariakit.com/guide/styling#--popover-overflow-padding).
    *
    * Live examples:
    * - [Sliding Menu](https://ariakit.com/examples/menu-slide)
    * @default 8
    */
-  overflowPadding?: number;
+  overflowPadding?: Padding;
   /**
    * Function that returns the anchor element's DOMRect. If this is explicitly
    * passed, it will override the anchor `getBoundingClientRect` method.
