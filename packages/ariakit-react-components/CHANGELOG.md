@@ -1,5 +1,34 @@
 # @ariakit/react-components
 
+## 0.2.0
+
+### Removed `isValidElement` from `dialog/utils/walk-tree-outside`
+
+**BREAKING** if you import `isValidElement` from `@ariakit/react-components/dialog/utils/walk-tree-outside`.
+
+The helper was intended for internal dialog tree walking and has been removed from the public subpath exports to avoid confusion with React's `isValidElement`.
+
+Before:
+
+```ts
+import { isValidElement } from "@ariakit/react-components/dialog/utils/walk-tree-outside";
+```
+
+After:
+
+```ts
+// No public replacement import is available.
+```
+
+### Other updates
+
+- Improved virtual collection rendering performance.
+- Added an associated panel lookup to [`useTabStore`](https://ariakit.com/reference/use-tab-store), improving [`Tab`](https://ariakit.com/reference/tab) performance when resolving controlled panels.
+- Improved [`TooltipAnchor`](https://ariakit.com/reference/tooltip-anchor) to avoid re-rendering default description tooltip anchors when the tooltip content id changes.
+- Improved [`ComboboxItemValue`](https://ariakit.com/reference/combobox-item-value) rendering performance.
+- Improved [`Hovercard`](https://ariakit.com/reference/hovercard) so nested hovercards no longer reinstall document mousemove listeners when they mount or unmount.
+- Updated dependencies: `@ariakit/utils@0.1.3`, `@ariakit/components@0.1.3`, `@ariakit/react-store@0.1.3`, `@ariakit/react-utils@0.1.3`, `@ariakit/store@0.1.3`
+
 ## 0.1.2
 
 ### Fixed `Combobox` dropping characters when the popover resizes while typing

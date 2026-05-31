@@ -1,5 +1,10 @@
 # @ariakit/test
 
+## 0.6.2
+
+- Fixed nested test helpers to reuse browser polyfills and act-environment overrides instead of reapplying them.
+- Updated dependencies: `@ariakit/utils@0.1.3`
+
 ## 0.6.1
 
 - Improved text selection performance in `@ariakit/test`.

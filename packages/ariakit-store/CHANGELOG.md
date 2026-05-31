@@ -1,5 +1,9 @@
 # @ariakit/store
 
+## 0.1.3
+
+- Updated dependencies: `@ariakit/utils@0.1.3`
+
 ## 0.1.2
 
 - Improved store update performance with a focus on listener dispatch, microtask batching, and merged store initialization.

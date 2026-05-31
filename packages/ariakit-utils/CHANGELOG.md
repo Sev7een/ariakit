@@ -1,5 +1,9 @@
 # @ariakit/utils
 
+## 0.1.3
+
+- Improved the repeated-call performance of popup role helpers in `@ariakit/utils`.
+
 ## 0.1.2
 
 - Added the `isElement` and `isNode` utilities that check whether an `EventTarget` is an element or a node.

@@ -1,5 +1,13 @@
 # @ariakit/react
 
+## 0.4.30
+
+- Added an associated panel lookup to [`useTabStore`](https://ariakit.com/reference/use-tab-store), improving [`Tab`](https://ariakit.com/reference/tab) performance when resolving controlled panels.
+- Improved [`TooltipAnchor`](https://ariakit.com/reference/tooltip-anchor) to avoid re-rendering default description tooltip anchors when the tooltip content id changes.
+- Improved [`ComboboxItemValue`](https://ariakit.com/reference/combobox-item-value) rendering performance.
+- Improved [`Hovercard`](https://ariakit.com/reference/hovercard) so nested hovercards no longer reinstall document mousemove listeners when they mount or unmount.
+- Updated dependencies: `@ariakit/react-components@0.2.0`
+
 ## 0.4.29
 
 ### Fixed `Combobox` dropping characters when the popover resizes while typing
